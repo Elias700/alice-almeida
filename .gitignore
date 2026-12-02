@@ -52,3 +52,5 @@ Thumbs.db
 
 # Espelho do site de referência (material de terceiros, só para estudo local)
 /src/clone/
+
+.vercel
