@@ -1,0 +1,15 @@
+{
+  "name": "Nutri Alice Almeida",
+  "short_name": "Nutri Alice",
+  "description": "Nutricionista em São Bernardo do Campo e on-line.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F1",
+  "theme_color": "#1F5D45",
+  "icons": [
+    { "src": "/icon-192.png?v=1", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png?v=1", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

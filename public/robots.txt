@@ -1,0 +1,5 @@
+# Site ainda NÃO lançado: bloqueia indexação (junto com <meta name="robots" content="noindex, nofollow">).
+# No lançamento, rode:  npm run seo:launch -- https://SEU-DOMINIO
+# (gera robots.txt liberado e sitemap.xml com o domínio real).
+User-agent: *
+Disallow: /

@@ -1,0 +1,176 @@
+// Botões globais (usados por app-whatsapp-button e links de CTA).
+.btn {
+  --btn-bg: var(--c-green);
+  --btn-fg: var(--c-white);
+  --btn-fill: var(--c-coral);
+  --btn-fill-fg: var(--c-ink);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  overflow: hidden;
+  transition: color var(--dur-m) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+
+  // preenchimento animado (círculo que cresce de baixo)
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 100%;
+    width: 140%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--btn-fill);
+    transform: translate(-50%, 0) scale(0);
+    transition: transform var(--dur-l) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--btn-fill-fg);
+
+      &::before {
+        transform: translate(-50%, -55%) scale(1);
+      }
+    }
+  }
+
+  .btn__icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+  }
+
+  .btn__label {
+    position: relative;
+  }
+}
+
+.btn--lg {
+  min-height: 60px;
+  padding: 18px 32px;
+  font-size: 1.0625rem;
+
+  .btn__icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.btn--xl {
+  min-height: 68px;
+  padding: 20px 38px;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+
+  .btn__icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.btn--light {
+  --btn-bg: var(--c-cream);
+  --btn-fg: var(--c-green-deep);
+  --btn-fill: var(--c-coral);
+  --btn-fill-fg: var(--c-ink);
+}
+
+.btn--coral {
+  --btn-bg: var(--c-coral);
+  --btn-fg: var(--c-ink);
+  --btn-fill: var(--c-cream);
+  --btn-fill-fg: var(--c-green-deep);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-green);
+  --btn-fill: var(--c-green);
+  --btn-fill-fg: var(--c-white);
+
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--c-green);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 1.5px no-repeat;
+  transition: background-size var(--dur-m) var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      background-size: 0 1.5px;
+      background-position: 100% calc(100% - 8px);
+    }
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+
+  &:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+// Coração verde que pulsa uma vez ao entrar na tela (sem loop)
+.heart {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  color: var(--c-green);
+  vertical-align: -0.12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-anim .is-in .heart,
+  .js-anim .heart.is-in {
+    animation: heart-pulse 0.9s var(--ease-out) 0.4s 1 both;
+  }
+}
+
+@keyframes heart-pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(1.35);
+  }
+
+  55% {
+    transform: scale(0.92);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

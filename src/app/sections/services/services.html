@@ -1,0 +1,55 @@
+<section id="consultas" class="services" aria-labelledby="services-title" tabindex="-1">
+  <div class="container">
+    <header class="services__head">
+      <h2 id="services-title" class="section-title" appSplitText="words">
+        Consultas do jeito que <em>cabe</em> na sua rotina
+      </h2>
+      <p class="lead" appReveal [revealIndex]="1">
+        Presencial em São Bernardo do Campo ou on-line para todo o Brasil, sempre com um plano 100%
+        personalizado.
+      </p>
+    </header>
+
+    <ul class="services__grid" role="list">
+      @for (s of services; track s.id; let i = $index) {
+        <li [class]="'card card--' + s.id" appReveal [revealIndex]="i % 2">
+          <article class="card__inner" [appTilt]="5">
+            <div class="card__media" appImageMask>
+              <picture>
+                <source
+                  type="image/avif"
+                  [attr.srcset]="srcset(s.image.base, s.image.widths, 'avif')"
+                  sizes="(min-width: 992px) 40vw, 92vw"
+                />
+                <img
+                  [attr.srcset]="srcset(s.image.base, s.image.widths, 'webp')"
+                  [src]="s.image.base + '-' + s.image.widths[0] + '.webp'"
+                  sizes="(min-width: 992px) 40vw, 92vw"
+                  [width]="s.image.widths[0]"
+                  [height]="s.image.widths[0]"
+                  [alt]="s.image.alt"
+                  [style.object-position]="s.image.position ?? '50% 50%'"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <span class="card__icon"><app-icon [name]="s.icon" [size]="26" /></span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">{{ s.title }}</h3>
+              <p class="card__text">{{ s.text }}</p>
+              <app-whatsapp-button
+                [location]="'servico-' + s.id"
+                [message]="s.message"
+                [label]="s.cta"
+                [variant]="i % 2 === 0 ? 'green' : 'coral'"
+                [magnetic]="0.2"
+              />
+            </div>
+            <span class="card__glare" aria-hidden="true"></span>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

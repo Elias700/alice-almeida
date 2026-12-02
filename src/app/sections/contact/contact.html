@@ -1,0 +1,164 @@
+<section id="contato" class="contact on-dark" aria-labelledby="contact-title" data-header-theme="dark" tabindex="-1" appBgShift>
+  <div class="contact__bg" data-bg aria-hidden="true"></div>
+
+  <div class="container contact__inner">
+    <div class="contact__copy">
+      <h2 id="contact-title" class="contact__title" appSplitText="chars">
+        Bora começar a cuidar de <em>você?</em>
+        <app-icon class="contact__heart" name="heart-fill" [size]="64" />
+      </h2>
+      <p class="contact__lead" appReveal>
+        Me chama no WhatsApp e escolha entre a consulta presencial em São Bernardo do Campo ou on-line.
+      </p>
+
+      <div class="contact__actions" appReveal [revealIndex]="1">
+        <app-whatsapp-button location="contato" label="Agendar pelo WhatsApp" variant="light" size="xl" [magnetic]="0.35" [heart]="true" />
+        <a
+          class="contact__insta"
+          [href]="contact.instagram"
+          target="_blank"
+          rel="noopener"
+          data-cta="instagram-contato"
+          aria-label="Instagram {{ contact.instagramHandle }} (abre em nova aba)"
+        >
+          <app-icon name="instagram" [size]="22" /> {{ contact.instagramHandle }}
+        </a>
+      </div>
+
+      <ul class="contact__info" role="list" appReveal [revealIndex]="2">
+        <li><app-icon name="pin" [size]="20" /> Presencial em {{ location.city }} – {{ location.state }}@if (address) { · {{ address }} }</li>
+        <li><app-icon name="laptop" [size]="20" /> On-line para todo o Brasil</li>
+        @for (h of location.hours; track h) {
+          <li><app-icon name="clock" [size]="20" /> {{ h }}</li>
+        }
+        @if (contact.email) {
+          <li>
+            <app-icon name="mail" [size]="20" />
+            <a [href]="'mailto:' + contact.email" data-cta="email-contato">{{ contact.email }}</a>
+          </li>
+        }
+      </ul>
+      <p class="contact__id">{{ professional.identification }}</p>
+    </div>
+
+    <div class="contact__side">
+      <div class="contact__visual" appFoodOrbit orbitStart="top bottom" orbitEnd="center center" [orbitMouse]="24">
+        <div class="contact__photo" appOrganicMask>
+          <div class="contact__mask" data-mask>
+            <picture>
+              <source type="image/avif" [attr.srcset]="photoAvif" sizes="(min-width: 992px) 24vw, 60vw" />
+              <img
+                [attr.srcset]="photoWebp"
+                src="/img/alice-close-480.webp"
+                sizes="(min-width: 992px) 24vw, 60vw"
+                width="600"
+                height="700"
+                alt="Retrato de Alice Almeida, nutricionista"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        </div>
+        @for (o of orbit; track o.name; let i = $index) {
+          <div
+            class="orbit"
+            data-orbit
+            [attr.data-x]="o.x"
+            [attr.data-y]="o.y"
+            [attr.data-r]="o.r"
+            [attr.data-depth]="o.depth"
+            [style.left.%]="o.left"
+            [style.top.%]="o.top"
+            [style.width.%]="o.size"
+            [style.--i]="i"
+            aria-hidden="true"
+          >
+            <div class="orbit__float">
+              <picture class="orbit__img">
+                <source type="image/avif" [attr.srcset]="'/img/orbita-' + o.name + '.avif'" />
+                <img [src]="'/img/orbita-' + o.name + '.webp'" width="240" height="240" alt="" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+        }
+      </div>
+
+      <form class="form" (submit)="submit($event)" novalidate appReveal [revealIndex]="1" aria-labelledby="form-title">
+        <h3 id="form-title" class="form__title">Prefere que eu já saiba o seu objetivo?</h3>
+
+        <div class="form__field">
+          <label for="f-name">Seu nome</label>
+          <input
+            id="f-name"
+            name="name"
+            type="text"
+            autocomplete="given-name"
+            [value]="name()"
+            (input)="name.set(text($event))"
+            [attr.aria-invalid]="submitted() && name().trim().length < 2 ? 'true' : null"
+            aria-describedby="f-name-err"
+          />
+          @if (submitted() && name().trim().length < 2) {
+            <p id="f-name-err" class="form__err">Conta pra mim o seu nome.</p>
+          }
+        </div>
+
+        <fieldset class="form__field" [attr.aria-invalid]="submitted() && !goal() ? 'true' : null">
+          <legend>Seu objetivo</legend>
+          <div class="form__chips">
+            @for (g of goals; track g) {
+              <label class="chip">
+                <input type="radio" name="goal" [value]="g" [checked]="goal() === g" (change)="goal.set(g)" />
+                <span>{{ g }}</span>
+              </label>
+            }
+          </div>
+          @if (submitted() && !goal()) {
+            <p class="form__err">Escolha um objetivo.</p>
+          }
+        </fieldset>
+
+        <fieldset class="form__field">
+          <legend>Modalidade</legend>
+          <div class="form__chips">
+            <label class="chip">
+              <input type="radio" name="mode" value="presencial" [checked]="mode() === 'presencial em São Bernardo do Campo'" (change)="mode.set('presencial em São Bernardo do Campo')" />
+              <span>Presencial (SBC)</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="mode" value="online" [checked]="mode() === 'on-line'" (change)="mode.set('on-line')" />
+              <span>On-line</span>
+            </label>
+          </div>
+          @if (submitted() && !mode()) {
+            <p class="form__err">Escolha presencial ou on-line.</p>
+          }
+        </fieldset>
+
+        <label class="form__consent">
+          <input
+            type="checkbox"
+            name="consent"
+            [checked]="consent()"
+            (change)="consent.set(!consent())"
+            [attr.aria-invalid]="submitted() && !consent() ? 'true' : null"
+          />
+          <span>
+            Concordo em enviar esses dados pelo WhatsApp para a Alice entrar em contato, conforme a
+            <a href="/politica-de-privacidade">política de privacidade</a>.
+          </span>
+        </label>
+        @if (submitted() && !consent()) {
+          <p class="form__err">Preciso do seu consentimento para continuar.</p>
+        }
+
+        <button class="btn btn--coral btn--block btn--lg" type="submit" data-cta="whatsapp-formulario">
+          <app-icon class="btn__icon" name="whatsapp" [size]="24" />
+          <span class="btn__label">Enviar pelo WhatsApp</span>
+        </button>
+        <p class="form__note">Abre o WhatsApp com a mensagem pronta. Nada é salvo no site.</p>
+      </form>
+    </div>
+  </div>
+</section>

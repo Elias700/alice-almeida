@@ -1,0 +1,86 @@
+<section id="sobre" class="about" aria-labelledby="about-title" tabindex="-1">
+  <div class="about__inner container">
+    <div class="about__visual" appOrganicMask>
+      <span class="about__blob" data-blob aria-hidden="true"></span>
+      <div class="about__portrait" [appParallax]="-6" [parallaxMobile]="false">
+        <div class="about__mask" data-mask>
+          <picture>
+            <source type="image/avif" [attr.srcset]="photoAvif" sizes="(min-width: 992px) 38vw, 86vw" />
+            <img
+              [attr.srcset]="photoWebp"
+              src="/img/alice-perfil-720.webp"
+              sizes="(min-width: 992px) 38vw, 86vw"
+              width="896"
+              height="1195"
+              alt="Alice Almeida de perfil, com a mão no queixo e o cabelo longo solto"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+      </div>
+
+      <div class="about__food about__food--a" [appParallax]="22" [parallaxMobile]="true" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset="/img/orbita-tangerina.avif" />
+          <img src="/img/orbita-tangerina.webp" width="240" height="240" alt="" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="about__food about__food--b" [appParallax]="-18" [parallaxMobile]="true" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset="/img/orbita-ovo.avif" />
+          <img src="/img/orbita-ovo.webp" width="240" height="240" alt="" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <p class="about__signature" aria-hidden="true">Alice</p>
+    </div>
+
+    <div class="about__copy">
+      <h2 id="about-title" class="section-title about__title" appSplitText="chars">
+        Prazer, eu sou a <em>Alice</em>
+      </h2>
+
+      <div class="about__text" appTextHighlight>
+        <p>
+          Sou nutricionista e pós-graduanda em Nutrição Esportiva, Obesidade e Emagrecimento (USP). Ajudo pessoas
+          que buscam uma <mark data-hl>alimentação mais saudável</mark> e melhor
+          <mark data-hl>qualidade de vida</mark>.
+        </p>
+        <p>
+          Te mostro também como alcançar seus objetivos <mark data-hl>comendo de tudo</mark>,
+          <mark data-hl>sem restrições e sofrimento</mark>, através da minha consultoria, que será
+          <mark data-hl>100% personalizada</mark> e ideal para você!
+          <app-icon class="heart" name="heart-fill" [size]="18" />
+        </p>
+      </div>
+
+      <ul class="about__badges" role="list" aria-label="Credenciais">
+        <li appReveal [revealIndex]="0">
+          <app-icon name="sparkle" [size]="20" /><span>Nutricionista — {{ professional.crn }}</span>
+        </li>
+        <li appReveal [revealIndex]="1">
+          <app-icon name="leaf" [size]="20" /><span>{{ professional.education }}</span>
+        </li>
+        <li appReveal [revealIndex]="2">
+          <app-icon name="heart" [size]="20" /><span>{{ professional.method }}</span>
+        </li>
+      </ul>
+
+      <div class="about__actions" appReveal [revealIndex]="3">
+        <app-whatsapp-button location="sobre" label="Quero conversar com a Alice" [heart]="true" />
+        <a
+          class="text-link"
+          [href]="contact.instagram"
+          target="_blank"
+          rel="noopener"
+          data-cta="instagram-sobre"
+          aria-label="Ver o Instagram {{ contact.instagramHandle }} (abre em nova aba)"
+        >
+          <app-icon name="instagram" [size]="18" /> {{ contact.instagramHandle }}
+        </a>
+      </div>
+
+      <p class="about__id">{{ professional.identification }}</p>
+    </div>
+  </div>
+</section>

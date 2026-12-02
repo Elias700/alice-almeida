@@ -1,0 +1,81 @@
+<footer class="footer on-dark">
+  <div class="footer__top container">
+    <div class="footer__brand" appReveal>
+      <img
+        src="/img/logo-completa-480.webp"
+        width="240"
+        height="249"
+        alt="Logo Alice Almeida Nutricionista"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="footer__central">{{ central }} <app-icon class="heart" name="heart-fill" [size]="18" /></p>
+      <p class="footer__id">{{ professional.identification }}</p>
+    </div>
+
+    <div class="footer__cols">
+      <nav class="footer__col" aria-label="Rodapé" appReveal [revealIndex]="1">
+        <h2 class="footer__title">Navegação</h2>
+        <ul role="list">
+          @for (link of links; track link.id) {
+            <li>
+              <a [href]="'/#' + link.id" (click)="nav.go(link.id, $event)">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="footer__col" appReveal [revealIndex]="2">
+        <h2 class="footer__title">Atendimento</h2>
+        <ul role="list">
+          <li><app-icon name="pin" [size]="18" /> Presencial em {{ location.city }} – {{ location.state }}</li>
+          @if (address) {
+            <li class="footer__address">{{ address }}</li>
+          }
+          <li><app-icon name="laptop" [size]="18" /> On-line para todo o Brasil</li>
+          @for (h of location.hours; track h) {
+            <li><app-icon name="clock" [size]="18" /> {{ h }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer__col" appReveal [revealIndex]="3">
+        <h2 class="footer__title">Contato</h2>
+        <ul role="list">
+          <li>
+            <app-whatsapp-button location="rodape" label="Chamar no WhatsApp" variant="light" [magnetic]="0" />
+          </li>
+          <li>
+            <a
+              class="footer__social"
+              [href]="contact.instagram"
+              target="_blank"
+              rel="noopener"
+              data-cta="instagram-rodape"
+              aria-label="Instagram {{ contact.instagramHandle }} (abre em nova aba)"
+            >
+              <app-icon name="instagram" [size]="20" /> {{ contact.instagramHandle }}
+            </a>
+          </li>
+          @if (contact.email) {
+            <li>
+              <a class="footer__social" [href]="'mailto:' + contact.email" data-cta="email-rodape">
+                <app-icon name="mail" [size]="20" /> {{ contact.email }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__giant" aria-hidden="true">
+    <app-leaf-divider class="footer__leaf" />
+    <p [appParallax]="-14" [parallaxMobile]="true">Nutri Alice <em>Almeida</em></p>
+  </div>
+
+  <div class="footer__bottom container">
+    <p>© {{ year }} Nutri Alice Almeida. Todos os direitos reservados.</p>
+    <a routerLink="/politica-de-privacidade">Política de privacidade</a>
+  </div>
+</footer>

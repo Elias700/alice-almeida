@@ -1,0 +1,96 @@
+// Estados iniciais de animação.
+// Só existem quando o JS iniciou (classe .js-anim no <html>, adicionada por um script inline).
+// Sem JS, com prefers-reduced-motion ou na impressão, todo o conteúdo fica visível.
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-anim {
+    // Reveal genérico (IntersectionObserver → .is-in)
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition:
+        opacity var(--dur-l) var(--ease-out),
+        transform var(--dur-l) var(--ease-out);
+      transition-delay: calc(var(--reveal-delay, 0s) + var(--i, 0) * 70ms);
+    }
+
+    [data-reveal='fade'] {
+      transform: none;
+    }
+
+    [data-reveal='scale'] {
+      transform: scale(0.94);
+    }
+
+    [data-reveal='left'] {
+      transform: translate3d(-36px, 0, 0);
+    }
+
+    [data-reveal='right'] {
+      transform: translate3d(36px, 0, 0);
+    }
+
+    [data-reveal='clip'] {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(100% 0 0 0 round var(--radius-l));
+      transition: clip-path 1s var(--ease-out);
+      transition-delay: calc(var(--reveal-delay, 0s) + var(--i, 0) * 70ms);
+    }
+
+    [data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    [data-reveal='clip'].is-in {
+      clip-path: inset(0 0 0 0 round var(--radius-l));
+    }
+
+    // Linhas que se desenham
+    [data-draw] path,
+    [data-draw] line,
+    [data-draw] circle,
+    [data-draw] polyline {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.2s var(--ease-soft);
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    [data-draw].is-in path,
+    [data-draw].is-in line,
+    [data-draw].is-in circle,
+    [data-draw].is-in polyline {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+// Movimento reduzido: tudo visível e estático (nenhum estado escondido).
+// Só restam transições curtas de cor/opacidade em hover e no menu.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  [data-reveal],
+  [data-split],
+  [data-draw] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    visibility: visible !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

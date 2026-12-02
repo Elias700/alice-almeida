@@ -1,11 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>AliceAlmeida</title>
+  <title>Nutri Alice Almeida | Nutricionista em SBC e On-line</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/favicon.ico?v=1" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=1">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+  <link rel="manifest" href="/site.webmanifest?v=1">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="/img/alice-frente-480.avif 480w, /img/alice-frente-720.avif 720w, /img/alice-frente-896.avif 896w"
+        imagesizes="(min-width: 992px) 34vw, 62vw">
+  <script>
+    // Estado "escondido" das animações só existe com JS ativo; intro 1× por sessão.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js-anim');
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && !sessionStorage.getItem('aa-intro')) {
+          d.classList.add('js-intro');
+          d.style.setProperty('--hero-delay', '0.55s');
+          sessionStorage.setItem('aa-intro', '1');
+        }
+      } catch (e) {}
+      // Segurança: se o app não iniciar (erro de JS), mostra tudo.
+      setTimeout(function () {
+        if (!window.__aaReady) d.classList.remove('js-anim');
+      }, 6000);
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

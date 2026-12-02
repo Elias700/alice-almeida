@@ -1,0 +1,147 @@
+:host {
+  display: block;
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-ink);
+  color: var(--c-cream);
+  padding-top: var(--space-2xl);
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+.footer__top {
+  display: grid;
+  gap: var(--space-xl);
+
+  @media (min-width: 992px) {
+    grid-template-columns: minmax(280px, 0.9fr) 2fr;
+    align-items: start;
+  }
+}
+
+.footer__brand {
+  display: grid;
+  gap: 18px;
+  max-width: 380px;
+
+  img {
+    width: 190px;
+    height: auto;
+  }
+}
+
+.footer__central {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.4;
+
+  .heart {
+    color: var(--c-green-light);
+  }
+}
+
+.footer__id {
+  font-size: var(--fs-small);
+  color: var(--c-green-light);
+}
+
+.footer__cols {
+  display: grid;
+  gap: var(--space-l);
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.footer__title {
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+}
+
+.footer__col ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.footer__col li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: rgb(251 248 241 / 88%);
+}
+
+.footer__col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--c-green-light);
+  }
+}
+
+.footer__address {
+  padding-left: 28px;
+  font-size: var(--fs-small);
+}
+
+.footer__giant {
+  position: relative;
+  margin-top: var(--space-xl);
+  padding-inline: var(--gutter);
+  pointer-events: none;
+  user-select: none;
+
+  p {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 10.4vw, 14rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    color: #5c9a7c; // 4.18:1 sobre o grafite
+    text-align: center;
+
+    em {
+      font-weight: 400;
+      color: var(--c-gold-light);
+    }
+  }
+}
+
+.footer__leaf {
+  --leaf-color: var(--c-gold);
+
+  margin: 0 auto 12px;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: var(--space-m);
+  padding-top: 20px;
+  border-top: 1px solid rgb(251 248 241 / 14%);
+  font-size: 0.9rem;
+  color: rgb(251 248 241 / 75%);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--c-cream);
+  }
+}

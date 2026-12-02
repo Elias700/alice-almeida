@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+.benefits {
+  padding-block: var(--section-pad);
+  background: var(--c-mint);
+  overflow: clip;
+}
+
+.benefits__inner {
+  display: grid;
+  gap: var(--space-xl);
+
+  @media (min-width: 992px) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+.benefits__head {
+  position: relative;
+
+  @media (min-width: 992px) {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+}
+
+.benefits__title {
+  max-width: 13ch;
+  font-size: clamp(2.25rem, 1.2rem + 3vw, 4.25rem);
+}
+
+.benefits__swirl {
+  width: clamp(140px, 16vw, 220px);
+  margin-top: var(--space-m);
+  color: var(--c-gold);
+}
+
+.benefits__grid {
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  margin: 0;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.benefit {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: clamp(24px, 2.6vw, 36px);
+  border-radius: var(--radius-l);
+  background: var(--c-cream);
+  box-shadow: var(--shadow-card);
+
+  @media (min-width: 640px) {
+    &:nth-child(even) {
+      transform: translateY(clamp(24px, 4vw, 64px));
+    }
+  }
+}
+
+// o reveal não pode apagar o deslocamento do zigue-zague
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  :host-context(.js-anim) .benefit:nth-child(even).is-in {
+    transform: translateY(clamp(24px, 4vw, 64px));
+  }
+}
+
+.benefit__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--blob-a);
+  background: var(--c-green-light);
+  color: var(--c-green-deep);
+}
+
+.benefit__title {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+  line-height: 1.1;
+}
+
+.benefit__text {
+  color: var(--c-ink-soft);
+}
+
+// Depoimentos (quando houver)
+.quotes {
+  display: grid;
+  gap: 20px;
+  margin: var(--space-xl) 0 0;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+.quote {
+  padding: 28px;
+  border-radius: var(--radius-l);
+  background: var(--c-cream);
+  box-shadow: var(--shadow-card);
+
+  blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+}
+
+.quote__name {
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--c-green);
+}

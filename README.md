@@ -1,59 +1,58 @@
-# AliceAlmeida
+# Nutri Alice Almeida — landing page
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.16.
+Site de Alice Almeida, nutricionista (CRN-3 85831), em São Bernardo do Campo e on-line.
+Angular 21 + SSR/prerender, GSAP + Lenis (mesmas bibliotecas do site de referência em `src/clone`, que fica fora do build).
 
-## Development server
+Antes de mexer, leia o [AGENTS.md](AGENTS.md) (regras de ética do CFN, design e animações).
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Rodar
 
 ```bash
-ng generate component component-name
+npm install
+npm start                 # desenvolvimento: http://localhost:4200
+npm run build             # produção + prerender (dist/alice-almeida)
+npm run serve:ssr:alice-almeida   # serve o build em http://localhost:4000
+npm run e2e               # testes do menu (Playwright; rode o build antes)
+npm run assets            # regenera imagens otimizadas, favicons e og-image a partir de /public
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Hospedagem: `dist/alice-almeida/browser` é um site estático completo (HTML pré-renderizado). Também dá para usar o servidor Node (`dist/alice-almeida/server/server.mjs`), que já entrega o HTML pré-renderizado com gzip.
 
-```bash
-ng generate --help
-```
+## Onde trocar os dados
 
-## Building
+Tudo fica em [src/app/core/data/site-content.ts](src/app/core/data/site-content.ts). Campo vazio = oculto no site (nunca aparece "TODO").
 
-To build the project run:
+| O quê | Onde |
+| --- | --- |
+| WhatsApp (só dígitos, com DDI e DDD) | `CONTACT.whatsapp` |
+| E-mail | `CONTACT.email` |
+| Endereço, bairro e CEP | `LOCATION.street`, `LOCATION.district`, `LOCATION.postalCode` |
+| Horários | `LOCATION.hours` (ex.: `['Seg. a sex.: 8h às 19h']`) |
+| Mensagens do WhatsApp por botão | `WHATSAPP_MESSAGES` |
+| Etapas do Método AL | `METHOD.steps` |
+| Detalhes da consultoria | `CONSULTING_DETAILS` |
+| Serviços (ligar/desligar) | [services.ts](src/app/core/data/services.ts) |
+| Perguntas frequentes | [faq.ts](src/app/core/data/faq.ts) |
+| Depoimentos reais (texto) | [testimonials.ts](src/app/core/data/testimonials.ts) → `TESTIMONIALS.enabled = true` |
 
-```bash
-ng build
-```
+Todos os botões de WhatsApp usam o [WhatsappService](src/app/core/contact/whatsapp.service.ts): trocar o número é editar uma linha.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Lançamento
 
-## Running unit tests
+1. `npm run seo:launch -- https://www.seudominio.com.br` (gera `robots.txt` liberado e `sitemap.xml`).
+2. Em `site-content.ts`: `SITE.launched = true` e `SITE.url = 'https://www.seudominio.com.br'`.
+3. `npm run build` e publicar `dist/alice-almeida/browser`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Enquanto `SITE.launched` for `false`, o site sai com `noindex, nofollow` e o `robots.txt` bloqueia a indexação.
 
-```bash
-ng test
-```
+## Imagens
 
-## Running end-to-end tests
+- Originais em `public/`; versões otimizadas (WebP/AVIF responsivos, recortes circulares da órbita, logo transparente) em `public/img/`, geradas por `npm run assets`.
+- **Fotos de antes e depois de pacientes são proibidas** (Código de Ética do Nutricionista). Elas ficam em `private-assets/antes-depois/`, fora de `public/` e do build.
 
-For end-to-end (e2e) testing, run:
+## Documentação
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [docs/clone-analysis.md](docs/clone-analysis.md) — animações do site de referência e onde cada uma entrou.
+- [docs/curadoria-imagens.md](docs/curadoria-imagens.md) — fotos, uso por seção e o que pedir à cliente.
+- [docs/paletas.html](docs/paletas.html) — paletas propostas (escolhida: Verde Fresco).
+- [docs/prints/](docs/prints/) — prints de página inteira (desktop 1440 e celular 390).

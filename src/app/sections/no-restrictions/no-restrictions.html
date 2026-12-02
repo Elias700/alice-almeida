@@ -1,0 +1,30 @@
+<section class="nr" aria-labelledby="nr-title">
+  <div class="nr__stage" appStrikeSwap [swapPin]="130">
+    <div class="nr__inner container">
+      <div class="nr__copy">
+        <h2 id="nr-title" class="section-title nr__title" appSplitText="words">
+          Aqui, comida não é <em>castigo</em>.
+        </h2>
+        <p class="nr__text" appReveal [revealIndex]="1">
+          Dá para cuidar da saúde e alcançar os seus objetivos comendo o que você gosta. Eu monto um plano
+          adaptado à sua rotina, com equilíbrio e sem culpa, para você ter prazer em comer bem todos os dias.
+        </p>
+        <app-leaf-divider class="nr__leaf" />
+      </div>
+
+      <ul class="nr__list" role="list" aria-label="Palavras que saem e palavras que entram">
+        @for (swap of swaps; track swap.old) {
+          <li class="swap" data-swap>
+            <span class="swap__old">
+              <span class="visually-hidden">Sai: </span>{{ swap.old }}
+              <svg class="swap__line" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
+                <path pathLength="1" d="M3 15 C 50 7, 110 19, 197 9" />
+              </svg>
+            </span>
+            <span class="swap__new"><span class="visually-hidden">Entra: </span>{{ swap.fresh }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

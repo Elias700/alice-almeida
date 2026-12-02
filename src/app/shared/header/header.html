@@ -1,0 +1,67 @@
+<header class="header">
+  <div class="header__bar">
+    <a class="logo" routerLink="/" aria-label="Nutri Alice Almeida — página inicial">
+      <img
+        class="logo__mark"
+        src="/img/logo-monograma-96.webp"
+        srcset="/img/logo-monograma-96.webp 1x, /img/logo-monograma-160.webp 2x"
+        width="48"
+        height="48"
+        alt=""
+      />
+      <span class="logo__text" aria-hidden="true">
+        <span class="logo__name">Alice Almeida</span>
+        <span class="logo__role">Nutricionista</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul role="list">
+        @for (link of links; track link.id) {
+          <li>
+            <a class="nav__link" [href]="'/#' + link.id" (click)="nav.go(link.id, $event)">
+              <span class="nav__swap"><span class="nav__swap-in" [attr.data-text]="link.label">{{ link.label }}</span></span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <app-whatsapp-button
+        class="header__cta"
+        location="header"
+        label="Agendar consulta"
+        [magnetic]="0.2"
+        [variant]="dark() ? 'light' : 'green'"
+      />
+
+      <a
+        class="header__wa"
+        [href]="waHref"
+        target="_blank"
+        rel="noopener"
+        data-cta="whatsapp-header-mobile"
+        aria-label="Agendar consulta pelo WhatsApp (abre em nova aba)"
+      >
+        <app-icon name="whatsapp" [size]="22" />
+      </a>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-controls="menu-panel"
+        [attr.aria-expanded]="menu.isOpen()"
+        (click)="menu.toggle()"
+      >
+        <span class="menu-toggle__label" aria-hidden="true">
+          <span [class.is-on]="!menu.isOpen()">Menu</span>
+          <span [class.is-on]="menu.isOpen()">Fechar</span>
+        </span>
+        <span class="visually-hidden">{{ menu.isOpen() ? 'Fechar menu' : 'Abrir menu' }}</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>

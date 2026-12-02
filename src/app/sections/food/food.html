@@ -1,0 +1,57 @@
+<section id="pratos" class="food" aria-labelledby="food-title">
+  <div class="food__window" appHorizontalScroll>
+    <ul class="food__track" data-track role="list">
+      <li class="food__intro">
+        <h2 id="food-title" class="section-title food__title" appSplitText="words">
+          Comer bem é <em>gostoso</em>
+        </h2>
+        <p class="lead" appReveal>
+          Alguns dos pratos que eu como no dia a dia: comida de verdade, colorida e cheia de sabor.
+        </p>
+        <p class="food__hint" aria-hidden="true">
+          <span class="food__hint-desk">Role para ver</span><span class="food__hint-mob">Arraste para o lado</span>
+          <app-icon name="arrow-right" [size]="18" />
+        </p>
+      </li>
+
+      @for (item of items; track item.base; let i = $index) {
+        <li class="food__item" [class.is-tall]="i % 2 === 0" appReveal="scale" [revealIndex]="i">
+          <figure class="food__card" [appTilt]="7">
+            <div class="food__img">
+              <picture>
+                <source type="image/avif" [attr.srcset]="item.base + '.avif'" />
+                <img
+                  [src]="item.base + '.webp'"
+                  [width]="item.width"
+                  [height]="item.height"
+                  [alt]="item.alt"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption>
+              <span class="food__num" aria-hidden="true">0{{ i + 1 }}</span>
+              {{ item.caption }}
+            </figcaption>
+          </figure>
+        </li>
+      }
+
+      <li class="food__end">
+        <p class="food__end-text">Tem muito mais receita e dica por lá</p>
+        <a
+          class="btn btn--lg"
+          [href]="contact.instagram"
+          target="_blank"
+          rel="noopener"
+          data-cta="instagram-pratos"
+          aria-label="Veja mais no Instagram {{ contact.instagramHandle }} (abre em nova aba)"
+        >
+          <app-icon class="btn__icon" name="instagram" [size]="22" />
+          <span class="btn__label">Veja mais no Instagram</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

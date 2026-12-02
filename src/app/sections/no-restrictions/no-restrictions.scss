@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.nr {
+  background: var(--c-cream);
+  overflow: clip;
+}
+
+.nr__stage {
+  display: flex;
+  align-items: center;
+  padding-block: var(--section-pad);
+
+  @media (min-width: 992px) {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: calc(var(--header-h) + 24px) 48px;
+  }
+}
+
+.nr__inner {
+  display: grid;
+  gap: var(--space-xl);
+
+  @media (min-width: 992px) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+}
+
+.nr__title {
+  max-width: 12ch;
+}
+
+.nr__text {
+  margin-top: var(--space-m);
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--c-ink-soft);
+}
+
+.nr__leaf {
+  margin-top: var(--space-l);
+}
+
+.nr__list {
+  display: grid;
+  gap: clamp(10px, 1.6vw, 22px);
+  margin: 0;
+}
+
+.swap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: clamp(14px, 2vw, 32px);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1rem + 4.6vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.swap__old {
+  position: relative;
+  display: inline-block;
+  font-weight: 400;
+  color: var(--c-ink);
+  // estado final (sem JS): riscado e esmaecido
+  opacity: 0.58;
+}
+
+.swap__line {
+  position: absolute;
+  left: -4%;
+  top: 50%;
+  width: 108%;
+  height: 0.42em;
+  transform: translateY(-40%);
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--c-coral);
+    stroke-width: 5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.swap__new {
+  display: inline-block;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--c-green);
+}
+
+@media (min-width: 992px) {
+  .swap__line path {
+    stroke-width: 7;
+  }
+}

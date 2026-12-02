@@ -1,0 +1,86 @@
+<section id="inicio" class="hero" aria-labelledby="hero-h1">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__title">
+        <span class="line" style="--i: 0"><span>Comer de tudo,</span></span>
+        <span class="line" style="--i: 1"><span><em>sem restrições</em></span></span>
+        <span class="line" style="--i: 2"><span>e sem sofrimento.</span></span>
+      </p>
+
+      <h1 id="hero-h1" class="hero__h1 hero__in" style="--i: 0">
+        Nutricionista em São Bernardo do Campo e on-line
+      </h1>
+
+      <p class="hero__lead hero__in" style="--i: 1">
+        Consultoria 100% personalizada para você ter uma alimentação mais saudável e mais qualidade de
+        vida.<app-icon class="heart" name="heart-fill" [size]="18" />
+      </p>
+
+      <div class="hero__actions hero__in" style="--i: 2">
+        <app-whatsapp-button location="hero" label="Agendar consulta" size="lg" [magnetic]="0.3" />
+        <a class="text-link hero__method" href="/#metodo-al" (click)="nav.go('metodo-al', $event)">
+          Conhecer o Método AL <app-icon name="arrow-right" [size]="18" />
+        </a>
+      </div>
+
+      <ul class="hero__chips hero__in" role="list" style="--i: 3">
+        <li><app-icon name="pin" [size]="18" /> Presencial em SBC</li>
+        <li><app-icon name="laptop" [size]="18" /> On-line para todo o Brasil</li>
+      </ul>
+    </div>
+
+    <div class="hero__stage">
+      <div class="hero__box" appFoodOrbit orbitStart="top top" orbitEnd="bottom 15%">
+      <div class="hero__figure" appOrganicMask="none" [appParallax]="-5">
+        <span class="hero__blob" data-blob aria-hidden="true"></span>
+        <span class="hero__blob hero__blob--2" data-blob aria-hidden="true"></span>
+        <div class="hero__photo">
+          <picture>
+            <source type="image/avif" [attr.srcset]="photoAvif" sizes="(min-width: 992px) 34vw, 62vw" />
+            <img
+              [attr.srcset]="photoWebp"
+              src="/img/alice-frente-720.webp"
+              sizes="(min-width: 992px) 34vw, 62vw"
+              width="896"
+              height="1195"
+              alt="Alice Almeida, nutricionista, de frente, com blazer preto e cabelo longo"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+      </div>
+
+      @for (item of orbit; track item.name; let i = $index) {
+        <div
+          class="orbit"
+          [class.orbit--desk]="!item.mobile"
+          data-orbit
+          [attr.data-x]="item.x"
+          [attr.data-y]="item.y"
+          [attr.data-r]="item.r"
+          [attr.data-depth]="item.depth"
+          [style.left.%]="item.left"
+          [style.top.%]="item.top"
+          [style.width.%]="item.size"
+          [style.--i]="i"
+          aria-hidden="true"
+        >
+          <div class="orbit__float">
+            <picture class="orbit__img">
+              <source type="image/avif" [attr.srcset]="'/img/orbita-' + item.name + '.avif'" />
+              <img [src]="'/img/orbita-' + item.name + '.webp'" width="240" height="240" alt="" decoding="async" fetchpriority="low" [attr.loading]="item.mobile ? null : 'lazy'" />
+            </picture>
+          </div>
+        </div>
+      }
+
+      <app-leaf-divider class="hero__leaf" [delay]="0.6" />
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__scroll no-print" href="/#sobre" (click)="nav.go('sobre', $event)" aria-label="Rolar para conhecer a Alice">
+    <app-icon name="arrow-down" [size]="20" />
+  </a>
+</section>

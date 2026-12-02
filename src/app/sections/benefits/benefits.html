@@ -1,0 +1,48 @@
+@if (testimonials.enabled && testimonials.items.length) {
+  <section id="historias" class="benefits" aria-labelledby="benefits-title">
+    <div class="container">
+      <h2 id="benefits-title" class="section-title benefits__title" appSplitText="words">
+        Histórias de quem já cuida da alimentação <em>comigo</em>
+      </h2>
+      <ul class="quotes" role="list">
+        @for (t of testimonials.items; track t.name; let i = $index) {
+          <li class="quote" appReveal [revealIndex]="i">
+            <blockquote>
+              <p>“{{ t.text }}”</p>
+            </blockquote>
+            <p class="quote__name">{{ t.name }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+} @else {
+  <section id="beneficios" class="benefits" aria-labelledby="benefits-title">
+    <div class="container benefits__inner">
+      <div class="benefits__head">
+        <h2 id="benefits-title" class="section-title benefits__title" appSplitText="words">
+          O que você ganha com o <em>acompanhamento</em>
+        </h2>
+        <svg class="benefits__swirl" viewBox="0 0 220 120" fill="none" aria-hidden="true" appDrawSvg>
+          <path
+            pathLength="1"
+            d="M6 96 C 40 20, 120 10, 140 60 S 90 118, 80 80 S 150 18, 214 30"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <ul class="benefits__grid" role="list">
+        @for (b of benefits; track b.title; let i = $index) {
+          <li class="benefit" appReveal [revealIndex]="i">
+            <span class="benefit__icon"><app-icon [name]="b.icon" [size]="30" /></span>
+            <h3 class="benefit__title">{{ b.title }}</h3>
+            <p class="benefit__text">{{ b.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

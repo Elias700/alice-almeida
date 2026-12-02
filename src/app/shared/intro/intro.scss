@@ -1,0 +1,88 @@
+:host {
+  display: none;
+}
+
+:host-context(.js-intro) {
+  display: block;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--c-cream);
+  pointer-events: none;
+  // cortina orgânica que sobe revelando o hero
+  border-radius: 0 0 50% 50% / 0 0 0% 0%;
+  animation: intro-curtain 0.5s var(--ease-in-out) 0.45s forwards;
+}
+
+.intro__mark {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  animation: intro-mark 0.9s var(--ease-out) both;
+
+  img {
+    width: clamp(96px, 18vw, 140px);
+    height: auto;
+  }
+}
+
+.intro__leaf {
+  width: 120px;
+  color: var(--c-gold);
+
+  path {
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: intro-draw 0.55s var(--ease-soft) 0.05s forwards;
+  }
+}
+
+@keyframes intro-curtain {
+  0% {
+    transform: translate3d(0, 0, 0);
+    border-radius: 0 0 50% 50% / 0 0 0% 0%;
+  }
+
+  100% {
+    transform: translate3d(0, -105%, 0);
+    border-radius: 0 0 50% 50% / 0 0 22% 22%;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0);
+  }
+}
+
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host-context(.js-intro) {
+    display: none;
+  }
+}

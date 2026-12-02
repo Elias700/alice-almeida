@@ -42,3 +42,13 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Playwright
+/test-results/
+/playwright-report/
+
+# Fotos de antes e depois de pacientes: NUNCA publicar (Código de Ética do Nutricionista)
+/private-assets/
+
+# Espelho do site de referência (material de terceiros, só para estudo local)
+/src/clone/

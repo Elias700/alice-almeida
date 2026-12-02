@@ -1,0 +1,63 @@
+<div
+  #panel
+  id="menu-panel"
+  class="menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu"
+  [class.is-open]="menu.isOpen()"
+  [attr.aria-hidden]="menu.isOpen() ? null : 'true'"
+  [attr.inert]="menu.isOpen() ? null : ''"
+  (click)="onBackdrop($event)"
+>
+  <div class="menu__leaf" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none">
+      <path d="M30 170C60 90 110 40 180 20" stroke="currentColor" stroke-width="1.2" />
+      @for (i of [0, 1, 2, 3, 4]; track i) {
+        <path
+          [attr.d]="'M' + (60 + i * 24) + ' ' + (110 - i * 18) + 'c-18-6-30-20-32-38 18 4 30 18 32 38Zm0 0c4-18 18-30 36-34-4 18-18 30-36 34Z'"
+          stroke="currentColor"
+          stroke-width="1.2"
+        />
+      }
+    </svg>
+  </div>
+
+  <div class="menu__inner">
+    <nav class="menu__nav" aria-label="Menu">
+      <ol role="list">
+        @for (link of links; track link.id; let i = $index) {
+          <li [style.--i]="i">
+            <a class="menu__link" [href]="'/#' + link.id" (click)="nav.go(link.id, $event)">
+              <span class="menu__num" aria-hidden="true">0{{ i + 1 }}</span>
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ol>
+    </nav>
+
+    <div class="menu__footer" [style.--i]="links.length">
+      <app-whatsapp-button
+        location="menu"
+        label="Agendar consulta"
+        variant="light"
+        size="lg"
+        [magnetic]="0"
+        [block]="true"
+      />
+      <a
+        class="menu__insta"
+        [href]="contact.instagram"
+        target="_blank"
+        rel="noopener"
+        data-cta="instagram-menu"
+        aria-label="Instagram {{ contact.instagramHandle }} (abre em nova aba)"
+      >
+        <app-icon name="instagram" [size]="22" />
+        {{ contact.instagramHandle }}
+      </a>
+      <p class="menu__id">{{ professional.identification }}</p>
+    </div>
+  </div>
+</div>

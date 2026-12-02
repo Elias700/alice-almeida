@@ -1,0 +1,64 @@
+<section id="como-funciona" class="how" aria-labelledby="how-title" tabindex="-1">
+  <div class="how__pin" [appPinSection]="120">
+    <div class="how__inner container">
+      <div class="how__aside">
+        <h2 id="how-title" class="section-title" appSplitText="words">Como <em>funciona</em></h2>
+        <p class="lead" appReveal>Do primeiro “oi” ao plano no seu dia a dia, em quatro passos simples.</p>
+        <figure class="how__figure" appImageMask>
+          <picture>
+            <source type="image/avif" [attr.srcset]="imgAvif" sizes="(min-width: 992px) 30vw, 92vw" />
+            <img
+              [attr.srcset]="imgWebp"
+              src="/img/material-refeicao-livre-640.webp"
+              sizes="(min-width: 992px) 30vw, 92vw"
+              width="640"
+              height="411"
+              alt="Material educativo “Refeição livre”, criado pela Alice, aberto na tela do computador"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>Materiais que acompanham o seu plano</figcaption>
+        </figure>
+      </div>
+
+      <div class="how__main">
+        <div class="how__steps-wrap">
+        <span class="how__track" aria-hidden="true"><span class="how__fill"></span></span>
+        <ol class="how__steps" role="list">
+          @for (step of steps; track step.title; let i = $index) {
+            <li class="step" data-step>
+              <span class="step__num" aria-hidden="true">0{{ i + 1 }}</span>
+              <div class="step__body">
+                <h3 class="step__title">{{ step.title }}</h3>
+                <p class="step__text">{{ step.text }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+        </div>
+
+        @if (hasDetails) {
+          <ul class="how__details" role="list">
+            @if (details.followUps) {
+              <li><app-icon name="calendar" [size]="18" /> {{ details.followUps }}</li>
+            }
+            @if (details.duration) {
+              <li><app-icon name="clock" [size]="18" /> {{ details.duration }}</li>
+            }
+            @if (details.onlinePlatform) {
+              <li><app-icon name="laptop" [size]="18" /> {{ details.onlinePlatform }}</li>
+            }
+            @for (inc of details.includes; track inc) {
+              <li><app-icon name="sparkle" [size]="18" /> {{ inc }}</li>
+            }
+          </ul>
+        }
+
+        <div class="how__cta">
+          <app-whatsapp-button location="como-funciona" label="Dar o primeiro passo" [heart]="true" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
